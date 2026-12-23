@@ -1,0 +1,57 @@
+{
+  "name": "dom-ghost",
+  "version": "0.1.0",
+  "description": "See the ghosts of removed DOM elements: what vanished, when, and which code removed it.",
+  "keywords": [
+    "dom",
+    "debug",
+    "devtools",
+    "mutation",
+    "removed",
+    "elements",
+    "react",
+    "vue",
+    "frontend"
+  ],
+  "license": "MIT",
+  "author": "codehat01",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc",
+    "demo": "vite demo",
+    "demo:build": "vite build demo --base=/dom-ghost/ --outDir ../site --emptyOutDir",
+    "test": "vitest run test/unit",
+    "test:browser": "playwright test",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/codehat01/dom-ghost.git"
+  },
+  "homepage": "https://codehat01.github.io/dom-ghost/",
+  "bugs": {
+    "url": "https://github.com/codehat01/dom-ghost/issues"
+  }
+}

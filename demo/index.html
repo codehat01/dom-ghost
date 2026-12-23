@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dom-ghost: see what vanished from your page</title>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #26213d; background: #f4f2ee; }
+main { max-width: 760px; margin: 0 auto; padding: 56px 20px 120px; }
+h1 { font-size: 40px; line-height: 1.1; margin: 0 0 12px; letter-spacing: -.02em; }
+p { margin: 0 0 20px; max-width: 58ch; }
+code { font: 14px ui-monospace, Consolas, monospace; background: #e6e1f5; padding: 3px 7px; border-radius: 5px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 16px; }
+button { font: inherit; padding: 8px 14px; border: 1px solid #26213d; border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
+button:hover { background: #26213d; color: #fff; }
+#board { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; min-height: 330px; align-content: start; }
+.card { background: #fff; border-radius: 12px; padding: 16px; border: 1px solid #ddd6cb; }
+.card h2 { font-size: 17px; margin: 0 0 2px; }
+.card p { margin: 0 0 14px; color: #655f7a; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Where did that element go?</h1>
+  <p>Remove something. Its ghost stays where it was. Hover over the ghost to see which code removed it, or open the counter in the corner to look back.</p>
+  <code>npm install -D dom-ghost</code>
+  <div class="bar">
+    <button id="expire">Expire oldest</button>
+    <button id="empty">Empty the cart</button>
+    <button id="refill">Refill</button>
+  </div>
+  <section id="board" aria-label="Cart"></section>
+</main>
+<script type="module" src="./main.ts"></script>
+</body>
+</html>
